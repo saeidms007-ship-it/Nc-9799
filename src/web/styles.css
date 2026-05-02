@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap');
+
+@theme {
+  --color-espresso: #0f0a07;
+  --color-brown-deep: #1a1008;
+  --color-brown-surface: #231508;
+  --color-brown-card: #2e1c0a;
+  --color-gold: #c8922a;
+  --color-gold-light: #e8b54a;
+  --color-cream: #f5ead8;
+  --color-muted: #8a7060;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f0a07;
+  color: #f5ead8;
+  font-family: 'Lato', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+/* Fade in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-15px) rotate(-1deg); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bean texture overlay */
+.bean-texture {
+  background-image: radial-gradient(circle at 20% 50%, rgba(200,146,42,0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(200,146,42,0.05) 0%, transparent 40%);
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, #e8b54a 0%, #c8922a 50%, #e8b54a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section divider */
+.coffee-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #c8922a, transparent);
+  margin: 0 auto;
+}
+
+/* Nav blur */
+.nav-blur {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Star rating */
+.star {
+  color: #c8922a;
+  font-size: 1.1rem;
+}
